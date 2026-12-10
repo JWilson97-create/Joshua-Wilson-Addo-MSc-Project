@@ -1,0 +1,5 @@
+family,name,n,tp,fn,fp,wrong_family,tied,recall,precision,coverage
+RF00162,SAM-I,25,7,18,3,2,16,0.28,0.7,0.36
+RF00167,Purine,25,3,22,5,4,18,0.12,0.375,0.28
+RF00504,Glycine,25,2,23,2,3,20,0.08,0.5,0.2
+RF01051,c-di-GMP-I,25,0,25,3,4,21,0.0,0.0,0.16
