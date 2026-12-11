@@ -70,7 +70,8 @@ def load_sequences(path):''' this function reads the rfam alignments and prepare
 
 
 def edit_distance(a, b):
-    """Global edit distance with unit insertion, deletion and substitution costs."""
+    """counts the smallest number if bases that would need to be added removed or changed to turn one sequence into another'''
+
     row = list(range(len(b) + 1))
     for i, left in enumerate(a, 1):
         next_row = [i]
