@@ -33,12 +33,12 @@ CASES = [
 ]
 
 
-def read_rows(name):
+def read_rows(name): """ This function saves the results to a csv file."""
     with (ROOT / name).open() as handle:
         return list(csv.DictReader(handle))
 
 
-def clean_axes(axis):
+def clean_axes(axis):""" This function tidies the plot by removing the top and right borders, and formatting the remaining tick labels"""
     for which in ('right', 'top'):
         axis.spines[which].set_visible(False)
     for which in ('left', 'bottom'):
@@ -46,7 +46,7 @@ def clean_axes(axis):
     axis.tick_params(colors=INK, labelsize=10)
 
 
-def plot_pair_distribution():
+def plot_pair_distribution():""" this function plots the Jaccard similarity scores for pairs from the same family and pairs from diiferent families."""
     rows = read_rows('pair_scores.csv')
     same_family_scores = [float(row['jaccard']) for row in rows if row['same_family'] == 'True']
     different_family_scores = [float(row['jaccard']) for row in rows if row['same_family'] == 'False']
@@ -76,7 +76,7 @@ def plot_pair_distribution():
     plt.close(fig)
 
 
-def plot_case(stem, title, subtitle, ids, summaries, annotated):
+def plot_case(stem, title, subtitle, ids, summaries, annotated):""" This function draws the annotated base pairs as arcs. the colours show which non pseudoknot pairs were found in the candidate stems, and the dashed arcs represent pseudoknot pairs. """
     fig, axes = plt.subplots(len(ids), 1, sharex=True, figsize=(8.5, 2.0 + 1.25*len(ids)))
     fig.patch.set_facecolor(PAPER)
     longest_sequence = max(int(summaries[sample_id]['length']) for sample_id in ids)
@@ -128,7 +128,7 @@ def plot_case(stem, title, subtitle, ids, summaries, annotated):
     plt.close(fig)
 
 
-def plot_wrong_pair_graphs():
+def plot_wrong_pair_graphs():""" this puts the candidate stem graphs for s012 and s083 on the same scale"""
     samples = [('s012', 'SAM-I'), ('s083', 'c-di-GMP-I')]
     fig, axes = plt.subplots(1, 2, figsize=(8.7, 5.5))
     palette = ['#eef1f4', TEAL, ORANGE, PAPER]
@@ -172,7 +172,7 @@ def plot_wrong_pair_graphs():
 
 
 
-def main():
+def main():"""This reads the sequence summaries and groups the annotated base pairs by sample ID."""
     summaries = {row['id']: row for row in read_rows('structure_and_graph_summary.csv')}
     annotated = defaultdict(list)
     for row in read_rows('secondary_structure_pairs.csv'):
