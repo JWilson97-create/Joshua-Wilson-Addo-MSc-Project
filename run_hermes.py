@@ -151,7 +151,8 @@ def pair_metrics(comparisons):''' calculates the pairwise ROC AUC and records ho
     write_csv('pair_thresholds.csv', thresholds, 'cutoff tp fn fp tn recall precision')
 
 
-def evaluate(rows):
+def evaluate(rows):''' compares fingerprints across folds using jaccard similarity.'''
+
     matches = defaultdict(list)
     comparisons = []
     for left, right in combinations(rows, 2):
@@ -222,7 +223,7 @@ def evaluate(rows):
 
 
 def inspect_original(filename):
-    """Display a concise summary of the selected sequences in an alignment."""
+    """retrieves the path strings and fingerprint bins from abduls fingerprint.py script. checks if hashing the path strings give the same bins as the original fingerprint'''.
     rows = load_sequences(Path(filename))
     for family, name in FAMILIES.items():
         members = [row for row in rows if row['family'] == family]
@@ -233,7 +234,7 @@ def inspect_original(filename):
             print(f"  {row['member']}: {row['length']} nt")
 
 
-def main():
+def main():''' runs the evaluation, loads the sequences, scores and compares them'''
     if len(sys.argv) == 3 and sys.argv[1] == '--inspect':
         inspect_original(sys.argv[2])
         return
