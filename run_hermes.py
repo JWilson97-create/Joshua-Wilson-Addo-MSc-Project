@@ -22,7 +22,7 @@ FAMILIES = {'RF00162': 'SAM-I', 'RF00167': 'Purine',
 GAPS = str.maketrans('', '', '.~-')
 
 
-def load_sequences(path):
+def load_sequences(path):''' this function reads the rfam alignments and prepares the sequences from each of the four families.'''
     members = {family: defaultdict(str) for family in FAMILIES}
     consensus = defaultdict(str)
     compressed = path.suffix == '.gz'
@@ -81,10 +81,10 @@ def edit_distance(a, b):
     return row[-1]
 
 
-def assign_folds(rows):
+def assign_folds(rows):''' groups sequence by at least 80% similariyi
     parents = list(range(len(rows)))
 
-    def group_of(index):
+    def group_of(index):''' finds which group a sequence belongs to'''
         while parents[index] != index:
             index = parents[index]
         return index
@@ -97,7 +97,7 @@ def assign_folds(rows):
 
 
 def score_sequences(rows, scorer):
-    """Run the scorer for each sequence and store its fingerprint."""
+    """Writes each sequence to a FASTA file, runs 2ndscore, and passes the forward strands to abduls script'''
     for row in rows:
         result = subprocess.run(
             [scorer], input=row['sequence'] + '\n', text=True,
@@ -128,14 +128,14 @@ def score_sequences(rows, scorer):
         }
 
 
-def write_csv(filename, rows, columns):
+def write_csv(filename, rows, columns):''' saves the selected columns and their headings to a CSV file'''
     with (RESULTS / filename).open('w', newline='') as handle:
         writer = csv.DictWriter(handle, columns.split(), extrasaction='ignore')
         writer.writeheader()
         writer.writerows(rows)
 
 
-def pair_metrics(comparisons):
+def pair_metrics(comparisons):''' calculates the pairwise ROC AUC and records how many same family and different family pairs pass each jaccard cut off.'''
     positives = [pair['jaccard'] for pair in comparisons if pair['same_family']]
     negatives = [pair['jaccard'] for pair in comparisons if not pair['same_family']]
     auc = sum((p > n) + 0.5 * (p == n) for p in positives for n in negatives)
